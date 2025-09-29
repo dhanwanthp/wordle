@@ -1,10 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Admin Reports{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Admin Reports</h2>
+  <p style="text-align:right;">
+    <a href="{{ url_for('logout') }}" style="color:#dc3545;text-decoration:none;">Logout</a>
+  </p>
+
+  <section style="margin-bottom:2rem;">
+    <h3>Daily Report</h3>
+    <form method="post" action="{{ url_for('admin_report') }}">
+      <label for="report_date">Select Date:</label><br>
+      <input type="date" id="report_date" name="report_date" required>
+      <button type="submit" name="report_type" value="daily">Get Report</button>
+    </form>
+
+    {% if daily_report %}
+      <div style="margin-top:1rem; background:#f7f7f7; padding:1rem; border-radius:6px;">
+        <h4>Report for {{ report_date }}</h4>
+        <p><strong>Number of Users:</strong> {{ daily_report.num_users }}</p>
+        <p><strong>Correct Guesses:</strong> {{ daily_report.correct_guesses }}</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <hr>
+
+  <!-- User Report -->
+  <section style="margin-top:2rem;">
+    <h3>User Report</h3>
+    <form method="post" action="{{ url_for('admin_report') }}">
+      <label for="report_user">Enter Username:</label><br>
+      <input type="text" id="report_user" name="report_user" placeholder="Username" required>
+      <button type="submit" name="report_type" value="user">Get Report</button>
+    </form>
+
+    {% if user_report %}
+      <div style="margin-top:1rem;">
+        <h4>Report for {{ report_user }}</h4>
+        <table style="width:100%; border-collapse:collapse; margin-top:0.5rem;">
+          <thead style="background:#007bff; color:white;">
+            <tr>
+              <th style="padding:0.5rem; text-align:left;">Date</th>
+              <th style="padding:0.5rem; text-align:left;">Words Tried</th>
+              <th style="padding:0.5rem; text-align:left;">Correct Guesses</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in user_report %}
+            <tr style="border-bottom:1px solid #ddd;">
+              <td style="padding:0.5rem;">{{ row.date }}</td>
+              <td style="padding:0.5rem;">{{ row.words_tried }}</td>
+              <td style="padding:0.5rem;">{{ row.correct_guesses }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

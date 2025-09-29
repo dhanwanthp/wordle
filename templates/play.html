@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Play Game{% endblock %}
+{% block content %}
+<div class="card" style="max-width:500px; margin:auto;">
+  <h2 style="text-align:center; margin-bottom:1rem;">Guess the Word</h2>
+
+  {% if message %}
+    <p class="alert">{{ message }}</p>
+    <div style="text-align:center; margin-top:1rem;">
+      <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+    </div>
+  {% else %}
+    {% if error %}
+      <p class="alert" style="background:#f8d7da; color:#721c24;">{{ error }}</p>
+    {% endif %}
+
+    <div class="attempts-counter">
+      Attempts used: {{ attempts|length }}/5
+    </div>
+
+    <form method="post" style="margin-bottom:1rem;">
+      <input type="text" name="guess" maxlength="5"
+             placeholder="Enter 5-letter word"
+             style="width:70%; padding:0.6rem; font-size:16px; text-transform:uppercase;" required>
+      <button type="submit">Submit</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('giveup') }}">
+      <button type="submit" class="btn-secondary"
+              onclick="return confirm('Are you sure you want to give up?')">
+        Give Up
+      </button>
+    </form>
+
+    <h3 style="margin-top:2rem;">Your Attempts</h3>
+    {% if attempts|length > 0 %}
+      {% for attempt in attempts %}
+        <div style="display:flex; justify-content:center; margin:6px 0;">
+          {% for color, letter in attempt %}
+            <div class="letter {{ color }}">{{ letter }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align:center; color:#666;">Enter your first guess above. You have 5 attempts!</p>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

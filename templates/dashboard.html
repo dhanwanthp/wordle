@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+  <h1>Welcome, {{ current_user.username }}!</h1>
+
+  <p style="text-align: center;">
+    <a href="{{ url_for('play') }}">Play a New Game</a> |
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </p>
+
+  <h2 style="text-align:center;">Your Game History</h2>
+  {% if scores %}
+    <table style="text-align: center;">
+      <tr>
+        <th>Word</th>
+        <th>Attempts</th>
+        <th>Result</th>
+        <th>Played At</th>
+      </tr>
+      {% for score in scores %}
+      <tr>
+        <td>{{ score.word }}</td>
+        <td>{{ score.attempts }}</td>
+        <td>{{ score.result }}</td>
+        <td>{{ score.played_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p style="text-align:center; font-style:italic; color:#666;">
+      You haven’t played any games yet.
+    </p>
+  {% endif %}
+{% endblock %}

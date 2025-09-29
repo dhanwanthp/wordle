@@ -1,10 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Title</title>
 </head>
 <body>
-$END$
+    <h2>Report for {{ username }}</h2>
+    <table border="1" cellpadding="5">
+      <tr>
+        <th>Date</th>
+        <th>Total Attempts</th>
+        <th>Correct Attempts</th>
+      </tr>
+      {% for row in report %}
+      <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] or 0 }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <a href="{{ url_for('dashboard') }}">Back</a>
+
 </body>
 </html>
